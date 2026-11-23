@@ -1,0 +1,65 @@
+name: Publish NuGet packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: 
+
+env:
+  NUGET_CERT_REVOCATION_MODE: offline
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+      contents: read
+
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Clean
+      run: dotnet clean
+
+    - name: Restore with Retry
+      uses: nick-fields/retry@v3
+      with:
+        timeout_minutes: 5
+        max_attempts: 2
+        retry_on: error
+        command: dotnet restore
+
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Test
+      run: dotnet test  --configuration Release --no-build --verbosity normal
+
+    - name: Pack Package
+      run: |
+        mkdir ./artifacts
+        dotnet pack     --configuration Release --no-build --output ./artifacts
+
+    - name: List Target Packages
+      run: |
+        echo "## The list of publish packages" | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+        echo "" | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+        ls -Name ./artifacts/*.nupkg | ForEach-Object {
+            "* " + $_
+        } | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: whistyun
+
+    - name: Push Package
+      if: github.event_name == 'release'
+      run: |
+        dotnet nuget push "./artifacts/*.nupkg"            `
+          --api-key ${{steps.login.outputs.NUGET_API_KEY}} `
+          --source https://api.nuget.org/v3/index.json     `
+          --skip-duplicate

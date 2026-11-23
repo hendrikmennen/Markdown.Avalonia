@@ -1,9 +1,11 @@
 ﻿using Avalonia;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
+using Avalonia.Data.Core;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,28 +27,35 @@ namespace Markdown.Avalonia.Extensions
 
         public override object ProvideValue(IServiceProvider serviceProvider)
         {
-            var left = CreateBinding(_frmKey, serviceProvider);
-            var right = CreateBinding(_toKey, serviceProvider);
+            BindingBase left;
+            if (Color.TryParse(_frmKey, out var leftColor))
+            {
+                var leftBrush = new ImmutableSolidColorBrush(leftColor);
+                left = CompiledBinding.Create<IBrush, IBrush>(v=>v, leftColor);
+            }
+            else
+            {
+                var lftExt = new DynamicResourceExtension(_frmKey);
+                left = lftExt.ProvideValue(serviceProvider);
+            }
+
+            BindingBase right;
+            if (Color.TryParse(_toKey, out var rightColor))
+            {
+                var rightBrush = new ImmutableSolidColorBrush(rightColor);
+                right = CompiledBinding.Create<IBrush, IBrush>(v=>v, rightColor);
+            }
+            else
+            {
+                var rgtExt = new DynamicResourceExtension(_toKey);
+                right = rgtExt.ProvideValue(serviceProvider);
+            }
 
             return new MultiBinding()
             {
-                Bindings = new IBinding[] { left, right },
+                Bindings = new BindingBase[] { left, right },
                 Converter = new DivideConverter(_relate)
             };
-        }
-
-        private static IBinding CreateBinding(string key, IServiceProvider serviceProvider)
-        {
-            if (Color.TryParse(key, out var color))
-                return new Binding { Source = color, Mode = BindingMode.OneWay };
-
-            var ext = new DynamicResourceExtension(key);
-            var provided = ext.ProvideValue(serviceProvider);
-
-            if (provided is IBinding binding)
-                return binding;
-
-            return new Binding { Source = provided, Mode = BindingMode.OneWay };
         }
     }
 
@@ -75,7 +84,7 @@ namespace Markdown.Avalonia.Extensions
             else if (values[1] is Color cr)
                 colR = cr;
             else
-                return AvaloniaProperty.UnsetValue;
+                return new ImmutableSolidColorBrush(colL);
 
             static byte Calc(byte l, byte r, double d)
                 => (byte)(l * (1 - d) + r * d);

@@ -1,11 +1,12 @@
-﻿using Avalonia.Controls;
+﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Layout;
 using AvaloniaEdit;
+using ColorDocument.Avalonia;
+using Markdown.Avalonia.SyntaxHigh.Extensions;
 using System;
 using System.Collections.Generic;
-using Avalonia;
-using Markdown.Avalonia.SyntaxHigh.Extensions;
-using ColorDocument.Avalonia;
 using System.Text;
 using AvaloniaEdit.TextMate;
 using TextMateSharp.Themes;
@@ -59,14 +60,19 @@ namespace Markdown.Avalonia.SyntaxHigh
             {
                 Tag = lang,
                 Text = code,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch,
                 IsReadOnly = true
             };
 
             copyButton.Click += (s, e) =>
             {
+                var item = new DataTransferItem();
+                item.Set(DataFormat.Text, txtEdit.Text);
+                var data = new DataTransfer();
+                data.Add(item);
+
                 var clipboard = TopLevel.GetTopLevel(txtEdit)?.Clipboard;
-                clipboard?.SetTextAsync(txtEdit.Text);
+                clipboard?.SetDataAsync(data);
             };
             
             if (RegistryOptions?.GetScopeByLanguageId(lang) is { } scope)

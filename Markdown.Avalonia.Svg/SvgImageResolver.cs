@@ -1,10 +1,9 @@
-﻿using System;
+﻿using Avalonia.Media;
+using Avalonia.Svg;
+using Markdown.Avalonia.Utils;
+using System;
 using System.IO;
 using System.Xml;
-using Avalonia.Svg;
-using Svg.Model;
-using Avalonia.Media;
-using Markdown.Avalonia.Utils;
 using System.Threading.Tasks;
 using Avalonia.Svg.Skia;
 

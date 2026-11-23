@@ -3,22 +3,21 @@
   <Import Project="..\Markdown.Avalonia.props" />
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Version>$(PackageVersion)</Version>
-    <Authors>Bevan Arps(original); whistyun; Hendrik Mennen</Authors>
-    <PackageId>OneWare.Markdown.Avalonia</PackageId>
+    <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
     <Version>$(PackageVersion)</Version>
     <Authors>Bevan Arps(original); whistyun</Authors>
+    <PackageId>OneWare.Markdown.Avalonia</PackageId>
     <AssemblyName>Markdown.Avalonia.Full</AssemblyName>
     <RootNamespace>Markdown.Avalonia.Full</RootNamespace>
     <Company />
     <Description>Markdown Controls for Avalonia</Description>
     <Copyright>Copyright (c) 2010 Bevan Arps, 2020 whistyun</Copyright>
     <PackageProjectUrl>https://github.com/whistyun/Markdown.Avalonia</PackageProjectUrl>
-    <LangVersion>9</LangVersion>
+    <LangVersion>$(LangVersion)</LangVersion>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>Markdown.Avalonia.md</PackageReadmeFile>
     <PackageTags>Markdown Avalonia Avaloniaui</PackageTags>
+    <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>

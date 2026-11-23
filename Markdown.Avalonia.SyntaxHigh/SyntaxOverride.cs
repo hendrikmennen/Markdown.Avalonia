@@ -20,7 +20,7 @@ using TextMateSharp.Themes;
 
 namespace Markdown.Avalonia.SyntaxHigh
 {
-        internal class SyntaxOverride : BlockOverride2
+    internal class SyntaxOverride : BlockOverride2
     {
         private SyntaxHighlightProvider _provider;
         private SetupInfo _info;

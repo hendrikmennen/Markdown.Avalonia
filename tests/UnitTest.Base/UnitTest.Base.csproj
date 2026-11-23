@@ -3,11 +3,10 @@
   <Import Project="..\UnitTest.props" />
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
     <TargetFrameworks>$(TestTargetFrameworks)</TargetFrameworks>
     <IsPackable>false</IsPackable>
-    <LangVersion>9</LangVersion>
-    <Nullable>disable</Nullable>
+    <LangVersion>$(LangVersion)</LangVersion>
+    <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,7 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.17" />
     <PackageReference Include="Avalonia" Version="$(TestAvaloniaVersion)" />
     <PackageReference Include="Avalonia.Desktop" Version="$(TestAvaloniaVersion)" />
     <PackageReference Include="Avalonia.Themes.Simple" Version="$(TestAvaloniaVersion)" />

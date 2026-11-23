@@ -1,39 +1,30 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <Import Project="..\Markdown.Avalonia.props"/>
-
-    <PropertyGroup>
-        <OutputType>Library</OutputType>
-        <TargetFramework>net10.0</TargetFramework>
-        <PackageId>OneWare.Markdown.Avalonia.SyntaxHigh</PackageId>
-        <Version>$(PackageVersion)</Version>
-        <Authors>whistyun</Authors>
-        <Copyright>Copyright (c) 2021 whistyun</Copyright>
-        <PackageProjectUrl>https://github.com/HendrikMennen/Markdown.Avalonia</PackageProjectUrl>
-        <PackageReadmeFile>Markdown.Avalonia.SyntaxHigh.md</PackageReadmeFile>
-        <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <Company/>
-        <LangVersion>9</LangVersion>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <None Include="..\pack_readme\Markdown.Avalonia.SyntaxHigh.md" Pack="true" PackagePath="\"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\Markdown.Avalonia.Tight\Markdown.Avalonia.Tight.csproj" PrivateAssets="All"/>
-    </ItemGroup>
   <Import Project="..\Markdown.Avalonia.props" />
 
-    <ItemGroup>
-        <None Include="..\pack_readme\Markdown.Avalonia.SyntaxHigh.md" Pack="true" PackagePath="\"/>
-    </ItemGroup>
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
+    <PackageId>OneWare.Markdown.Avalonia.SyntaxHigh</PackageId>
+    <Version>$(PackageVersion)</Version>
+    <Authors>whistyun</Authors>
+    <Copyright>Copyright (c) 2021 whistyun</Copyright>
+    <PackageProjectUrl>https://github.com/HendrikMennen/Markdown.Avalonia</PackageProjectUrl>
+    <PackageReadmeFile>Markdown.Avalonia.SyntaxHigh.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Company />
+    <LangVersion>$(LangVersion)</LangVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\pack_readme\Markdown.Avalonia.SyntaxHigh.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
-    <PackageReference Include="OneWare.AvaloniaEdit" Version="11.3.18" />
-    <PackageReference Include="OneWare.AvaloniaEdit.TextMate" Version="11.3.18" />
+    <PackageReference Include="OneWare.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
+    <PackageReference Include="OneWare.AvaloniaEdit.TextMate" Version="$(AvaloniaEditVersion)" />
   </ItemGroup>
   
   <ItemGroup>

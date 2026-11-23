@@ -18,6 +18,7 @@ using Markdown.Avalonia.StyleCollections;
 using Markdown.Avalonia.Utils;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -93,6 +94,12 @@ namespace Markdown.Avalonia
                 nameof(VirtualizationCacheLength),
                 owner => owner.VirtualizationCacheLength,
                 (owner, v) => owner.VirtualizationCacheLength = v);
+
+        public static readonly AvaloniaProperty<Thickness> PaddingProperty =
+            AvaloniaProperty.RegisterDirect<MarkdownScrollViewer, Thickness>(
+                nameof(Padding),
+                owner => owner.Padding,
+                (owner, v) => owner.Padding = v);
 
         private static readonly HttpClient s_httpclient = new();
         private readonly ScrollViewer _viewer;
@@ -213,16 +220,34 @@ namespace Markdown.Avalonia
         {
             if (!SelectionEnabled) return;
 
-            // Ctrl+C
-            if (e.Key == Key.C && e.KeyModifiers == KeyModifiers.Control)
+            // Copy hotkey
+            if (e.Key == Key.C)
             {
-                if (_document is not null
-                    && TopLevel.GetTopLevel(this) is TopLevel top
-                    && top.Clipboard is IClipboard clipboard)
+                switch (e.KeyModifiers)
                 {
-                    clipboard.SetTextAsync(_document.GetSelectedText());
+                    case KeyModifiers.Control: // windows , linux
+                    case KeyModifiers.Meta: // macOS
+                        if (_document is not null
+                            && TopLevel.GetTopLevel(this) is TopLevel top
+                            && top.Clipboard is IClipboard clipboard)
+                        {
+                            var selectedText = _document.GetSelectedText();
+                            Dispatcher.UIThread.Post(async () =>
+                                await clipboard.SetTextAsync(selectedText)
+                                         .ContinueWith(_ =>
+                                         {
+                                             if (_.IsFaulted)
+                                             {
+                                                 Debug.Print("Failed:" + _.Exception.ToString());
+                                             }
+                                         })
+                            );
+                        }
+                        break;
                 }
+
             }
+
         }
 
         #endregion
@@ -705,6 +730,12 @@ namespace Markdown.Avalonia
             set => SetValue(SelectionBrushProperty, value);
         }
 
+        public Thickness Padding
+        {
+            get => _viewer.Padding;
+            set => _viewer.Padding = value;
+        }
+
         internal IBrush ComputedSelectionBrush => SelectionBrush ?? _selectionBrush ?? Brushes.Cyan;
 
         class HeaderRect
@@ -768,19 +799,22 @@ namespace Markdown.Avalonia
                 {
                     var brush = _viewer.ComputedSelectionBrush;
                     var bounds = GetRectInDoc(control);
-                    var rect = new Rectangle()
+                    if (bounds.HasValue)
                     {
-                        Width = bounds.Value.Width,
-                        Height = bounds.Value.Height,
-                        Fill = brush,
-                        Opacity = .5
-                    };
+                        var rect = new Rectangle()
+                        {
+                            Width = bounds.Value.Width,
+                            Height = bounds.Value.Height,
+                            Fill = brush,
+                            Opacity = .5
+                        };
 
-                    Canvas.SetLeft(rect, bounds.Value.Left);
-                    Canvas.SetTop(rect, bounds.Value.Top);
+                        Canvas.SetLeft(rect, bounds.Value.Left);
+                        Canvas.SetTop(rect, bounds.Value.Top);
 
-                    _rects[control] = rect;
-                    _canvas.Children.Add(rect);
+                        _rects[control] = rect;
+                        _canvas.Children.Add(rect);
+                    }
                 }
             }
 
@@ -817,6 +851,9 @@ namespace Markdown.Avalonia
             public Rect? GetRectInDoc(Control control)
             {
                 if (!LayoutInformation.GetPreviousArrangeBounds(control).HasValue)
+                    return null;
+
+                if (_document is null)
                     return null;
 
                 double driftX = 0;

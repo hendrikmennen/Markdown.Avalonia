@@ -1,21 +1,31 @@
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
   <PropertyGroup>
-    <AvaloniaVersion>11.3.17</AvaloniaVersion>
-    <DemoAvaloniaVersion>11.3.17</DemoAvaloniaVersion>
+    <PackageTargetFrameworks>net8.0;net10.0</PackageTargetFrameworks>
+    <DemoAppTargetFrameworks>net10.0</DemoAppTargetFrameworks>
+    <TestTargetFrameworks>net8.0;net10.0</TestTargetFrameworks>
+    <LangVersion>14</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AvaloniaVersion>12.1.6</AvaloniaVersion>
+    <DemoAvaloniaVersion>12.1.6</DemoAvaloniaVersion>
     <EnableAvaloniaEdit>enabled</EnableAvaloniaEdit>
-    <AvaloniaEditVersion>11.2.0</AvaloniaEditVersion>
+    <AvaloniaEditVersion>12.1.0</AvaloniaEditVersion>
+    <AvaloniaSvgVersion>12.0.0.17</AvaloniaSvgVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(AVA_VER)' != '' ">
     <TestAvaloniaVersion>$(AVA_VER)</TestAvaloniaVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(AVA_VER)' == '' ">
-    <TestAvaloniaVersion>$(AvaloniaVersion)</TestAvaloniaVersion>
+    <TestAvaloniaVersion>$(DemoAvaloniaVersion)</TestAvaloniaVersion>
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageVersion>11.3.17.4</PackageVersion>
+    <PackageVersion>12.1.0.0</PackageVersion>
   </PropertyGroup>
 
 </Project>
+
+
