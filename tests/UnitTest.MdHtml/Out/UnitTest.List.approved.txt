@@ -4,7 +4,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock>
         <c:CRun Text="asdf " />
         <c:CBold Classes="Bold">
@@ -19,7 +19,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock>
         <c:CRun Text="1234567" />
       </c:CTextBlock>
@@ -27,7 +27,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock>
         <c:CInlineUIContainer>
           <c:CInlineUIContainer.Content>
@@ -52,7 +52,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock>
         <c:CRun Text="asdf " />
         <c:CBold Classes="Bold">
@@ -67,7 +67,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock>
         <c:CRun Text="1234567" />
       </c:CTextBlock>
@@ -75,7 +75,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock>
         <c:CInlineUIContainer>
           <c:CInlineUIContainer.Content>
@@ -100,7 +100,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="12." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock>
         <c:CRun Text="asdf " />
         <c:CBold Classes="Bold">
@@ -115,7 +115,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="13." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock>
         <c:CRun Text="1234567" />
       </c:CTextBlock>
@@ -123,7 +123,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="14." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock>
         <c:CInlineUIContainer>
           <c:CInlineUIContainer.Content>

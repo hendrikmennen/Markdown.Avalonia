@@ -60,7 +60,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <Border Classes="CodeBlock">
         <Border.Child>
           <ScrollViewer Classes="CodeBlock">
@@ -84,7 +84,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="one" />
       </c:CTextBlock>
@@ -111,7 +111,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="one" />
       </c:CTextBlock>
@@ -185,7 +185,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <Border Classes="CodeBlock">
         <Border.Child>
           <ScrollViewer Classes="CodeBlock">
@@ -209,7 +209,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="one public void Main(){" />
       </c:CTextBlock>
@@ -236,7 +236,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="one" />
       </c:CTextBlock>

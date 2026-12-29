@@ -18,6 +18,11 @@ namespace Markdown.Avalonia.Parsers.Builtin
             [\n]*
             ", RegexOptions.Multiline | RegexOptions.IgnorePatternWhitespace | RegexOptions.Compiled);
 
+        // The type stands alone on the first line
+        private static readonly Regex _alert = new(
+            @"\A\s*\[!(?<type>NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?:\n|\z)",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
         private bool _supportTextAlignment;
 
         public BlockquotesParser(bool supportTextAlignment) : base(_blockquoteFirst, "BlockquotesEvaluator")
@@ -45,6 +50,17 @@ namespace Markdown.Avalonia.Parsers.Builtin
             );
 
             var newStatus = new ParseStatus(true & _supportTextAlignment);
+
+            var alert = _alert.Match(trimmedTxt);
+            if (alert.Success)
+            {
+                var type = alert.Groups["type"].Value;
+                type = type.Substring(0, 1).ToUpperInvariant() + type.Substring(1).ToLowerInvariant();
+                var content = engine.ParseGamutElement(trimmedTxt.Substring(alert.Length) + "\n", newStatus);
+
+                return new[] { new BlockquoteElement(content, type) };
+            }
+
             var blocks = engine.ParseGamutElement(trimmedTxt + "\n", newStatus);
 
             return new[] { new BlockquoteElement(blocks) };

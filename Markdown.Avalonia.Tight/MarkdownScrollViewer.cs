@@ -368,12 +368,15 @@ namespace Markdown.Avalonia
             if (_wrapper.Document is null && String.IsNullOrEmpty(Markdown))
                 return;
 
+            var previousDocument = _document as DocumentRootElement;
             _document = _engine.TransformElement(Markdown ?? "");
 
             if (_document is DocumentRootElement root)
             {
                 root.Virtualize = _enableVirtualization;
                 root.VirtualizationCacheLength = _virtualizationCacheLength;
+                // usually the same document after an edit, so the scroll bar keeps its size
+                root.EstimatedBlockHeight = previousDocument?.AverageBlockHeight;
             }
 
             _document.Control.Classes.Add("Markdown_Avalonia_MarkdownViewer");

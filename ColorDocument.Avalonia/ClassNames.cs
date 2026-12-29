@@ -32,6 +32,14 @@ namespace ColorDocument.Avalonia
         public const string TableFooterClass = "TableFooter";
 
         public const string ListClass = "List";
+        public const string ListItemClass = "ListItem";
         public const string ListMarkerClass = "ListMarker";
+        public const string TaskMarkerClass = "TaskMarker";
+        public const string TaskMarkerCheckedClass = "Checked";
+
+        /// <summary>Set together with <see cref="BlockquoteClass"/>, and with e.g. AlertNote for the type.</summary>
+        public const string AlertClass = "Alert";
+        public const string AlertTitleClass = "AlertTitle";
+        public const string AlertIconClass = "AlertIcon";
     }
 }

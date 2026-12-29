@@ -73,7 +73,10 @@ namespace ColorTextBlock.Avalonia
                 int breakPos = breakPosEnum.MoveNext(out var lnbrk) ? lnbrk.PositionWrap : int.MaxValue;
 
 
-                if (breakPos < firstLineRemain.Length)
+                // The line may end right after the first word, e.g. a full stop or the space before a word.
+                // A character that doesn't fit is returned nevertheless, hence the check of the width.
+                if (breakPos < firstLineRemain.Length ||
+                    (breakPos == firstLineRemain.Length && firstLineRemain.Width <= remainWidth))
                 {
                     // correct wrap
 

@@ -17,9 +17,20 @@ namespace ColorDocument.Avalonia.DocumentElements
         public override Control Control => _stack.Control;
         public override IEnumerable<DocumentElement> Children => _stack.Children;
 
-        public ListItemElement(IEnumerable<DocumentElement> contents)
+        /// <summary>
+        /// Whether the task is done, null if the item is not a task.
+        /// </summary>
+        public bool? IsChecked { get; }
+
+        public ListItemElement(IEnumerable<DocumentElement> contents) : this(contents, null)
+        {
+        }
+
+        public ListItemElement(IEnumerable<DocumentElement> contents, bool? isChecked)
         {
             _stack = new DocumentGroupElement(contents);
+            _stack.Classes.Add(ClassNames.ListItemClass);
+            IsChecked = isChecked;
         }
 
         protected override void OnClassAdded(string className)

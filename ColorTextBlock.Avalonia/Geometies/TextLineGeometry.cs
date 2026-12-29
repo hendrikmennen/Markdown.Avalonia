@@ -55,16 +55,16 @@ namespace ColorTextBlock.Avalonia.Geometries
 
             if (IsUnderline)
             {
-                var ypos = Math.Round(Top + Height);
-                ctx.DrawLine(new Pen(foreground, 2),
+                var ypos = Math.Round(Top + BaseHeight + 2) + 0.5;
+                ctx.DrawLine(new Pen(foreground, 1),
                     new Point(Left, ypos),
                     new Point(Left + Width, ypos));
             }
 
             if (IsStrikethrough)
             {
-                var ypos = Math.Round(Top + Height / 2);
-                ctx.DrawLine(new Pen(foreground, 2),
+                var ypos = Math.Round(Top + BaseHeight * 0.7) + 0.5;
+                ctx.DrawLine(new Pen(foreground, 1),
                     new Point(Left, ypos),
                     new Point(Left + Width, ypos));
             }

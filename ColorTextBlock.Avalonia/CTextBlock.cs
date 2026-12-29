@@ -46,6 +46,24 @@ namespace ColorTextBlock.Avalonia
             AvaloniaProperty.Register<CTextBlock, double>(nameof(LineHeight), defaultValue: Double.NaN);
 
         /// <summary>
+        /// The minimum height of each line as a multiple of the font size. Not used if <see cref="LineHeight"/> is set.
+        /// </summary>
+        public static readonly StyledProperty<double> RelativeLineHeightProperty =
+            AvaloniaProperty.Register<CTextBlock, double>(nameof(RelativeLineHeight), defaultValue: Double.NaN);
+
+        /// <summary>
+        /// The brush of a line below the text over the entire width, e.g. for headings.
+        /// </summary>
+        public static readonly StyledProperty<IBrush?> RuleBrushProperty =
+            AvaloniaProperty.Register<CTextBlock, IBrush?>(nameof(RuleBrush));
+
+        /// <summary>
+        /// The space between the text and the line of <see cref="RuleBrush"/>.
+        /// </summary>
+        public static readonly StyledProperty<double> RuleSpacingProperty =
+            AvaloniaProperty.Register<CTextBlock, double>(nameof(RuleSpacing));
+
+        /// <summary>
         /// Line to line spacing.
         /// </summary>
         /// <seealso cref="LineSpacing"/>
@@ -273,6 +291,33 @@ namespace ColorTextBlock.Avalonia
         }
 
         /// <summary>
+        /// The minimum height of each line as a multiple of the font size.
+        /// </summary>
+        public double RelativeLineHeight
+        {
+            get { return GetValue(RelativeLineHeightProperty); }
+            set { SetValue(RelativeLineHeightProperty, value); }
+        }
+
+        /// <summary>
+        /// The brush of a line below the text over the entire width.
+        /// </summary>
+        public IBrush? RuleBrush
+        {
+            get { return GetValue(RuleBrushProperty); }
+            set { SetValue(RuleBrushProperty, value); }
+        }
+
+        /// <summary>
+        /// The space between the text and the line below it.
+        /// </summary>
+        public double RuleSpacing
+        {
+            get { return GetValue(RuleSpacingProperty); }
+            set { SetValue(RuleSpacingProperty, value); }
+        }
+
+        /// <summary>
         /// Line to line spacing.
         /// </summary>
         public double LineSpacing
@@ -466,8 +511,17 @@ namespace ColorTextBlock.Avalonia
                 case nameof(Bounds):
                 case nameof(TextVerticalAlignment):
                 case nameof(LineHeight):
+                case nameof(RelativeLineHeight):
                 case nameof(LineSpacing):
+                case nameof(RuleSpacing):
                     OnMeasureSourceChanged();
+                    break;
+
+                case nameof(RuleBrush):
+                    // Only the presence of the line changes the size
+                    if (change.OldValue is null || change.NewValue is null)
+                        OnMeasureSourceChanged();
+                    InvalidateVisual();
                     break;
 
                 case nameof(BaseHeightProperty):
@@ -638,6 +692,11 @@ namespace ColorTextBlock.Avalonia
             {
                 finalSize = finalSize.WithWidth(Math.Ceiling(_measured.Width));
             }
+
+            if (!AreClose(_constraint.Width, finalSize.Width))
+                _measured = LayoutForWidth(new Size(finalSize.Width, Double.PositiveInfinity), force: false);
+
+            // After the layout: aligned lines have no valid position while the width is unlimited
             foreach (var container in _containers)
             {
                 var indicator = container.Indicator;
@@ -645,12 +704,6 @@ namespace ColorTextBlock.Avalonia
 
                 indicator.Control.Arrange(new Rect(indicator.Left, indicator.Top, indicator.Width, indicator.Height));
             }
-            if (AreClose(_constraint.Width, finalSize.Width))
-            {
-                return finalSize;
-            }
-
-            _measured = LayoutForWidth(new Size(finalSize.Width, Double.PositiveInfinity), force: false);
 
             return finalSize;
         }
@@ -768,7 +821,7 @@ namespace ColorTextBlock.Avalonia
 
             // measure & split by linebreak
             var reqHeight = GetValue(BaseHeightProperty);
-            var entireLineHeight = LineHeight;
+            var entireLineHeight = Double.IsNaN(LineHeight) ? FontSize * RelativeLineHeight : LineHeight;
             {
                 LineInfo? now = null;
 
@@ -776,12 +829,17 @@ namespace ColorTextBlock.Avalonia
 
                 var wrap = TextWrapping != TextWrapping.NoWrap && !naturalMode;
 
-                foreach (CInline inline in Content)
+                for (var i = 0; i < Content.Count; ++i)
                 {
+                    CInline inline = Content[i];
+
+                    // keeps e.g. a full stop on the same line as the code or link before it
+                    var reserved = wrap && i + 1 < Content.Count ? GetClosingPunctuationWidth(Content[i + 1]) : 0d;
+
                     IEnumerable<CGeometry> inlineGeometry =
                         inline.Measure(
-                            wrap ? entireWidth : Double.PositiveInfinity,
-                            wrap ? remainWidth : Double.PositiveInfinity);
+                            wrap ? Math.Max(0, entireWidth - reserved) : Double.PositiveInfinity,
+                            wrap ? Math.Max(0, remainWidth - reserved) : Double.PositiveInfinity);
 
                     foreach (CGeometry metry in inlineGeometry)
                     {
@@ -825,6 +883,9 @@ namespace ColorTextBlock.Avalonia
 
             var lineSpc = LineSpacing;
             height += lineSpc * (_lines.Count - 1);
+
+            if (RuleBrush is not null)
+                height += RuleSpacing + RuleThickness;
 
             // set position
             {
@@ -887,11 +948,31 @@ namespace ColorTextBlock.Avalonia
             return new Size(width, height);
         }
 
+        private const double RuleThickness = 1;
+
+        private double GetClosingPunctuationWidth(CInline inline)
+        {
+            if (inline is not CRun { Text: { Length: > 0 } text })
+                return 0;
+
+            var count = 0;
+            while (count < text.Length && ".,;:!?)]}\"'\u201D\u2019\u2026".IndexOf(text[count]) >= 0)
+                ++count;
+
+            // Longer sequences are no punctuation, and the width does not have to be exact
+            return count is > 0 and <= 3 ? count * FontSize * 0.4 : 0;
+        }
+
         public override void Render(DrawingContext context)
         {
             if (Background is not null)
             {
                 context.FillRectangle(Background, new Rect(0, 0, Bounds.Width, Bounds.Height));
+            }
+
+            if (RuleBrush is not null)
+            {
+                context.FillRectangle(RuleBrush, new Rect(0, Bounds.Height - RuleThickness, Bounds.Width, RuleThickness));
             }
 
             IBrush select = SelectionBrush ?? Brushes.Cyan;
@@ -1214,7 +1295,10 @@ namespace ColorTextBlock.Avalonia
         public double Top { get; internal set; }
         public double Width { private set; get; }
         public double Height => Math.Max(_height, _dheightTop + _dheightBtm);
-        public double BaseHeight => Math.Max(RequestBaseHeight, BaseHeight1 != 0 ? BaseHeight1 : BaseHeight2);
+        public double BaseHeight => Math.Max(RequestBaseHeight, (BaseHeight1 != 0 ? BaseHeight1 : BaseHeight2) + _leading);
+
+        // the space above the text if the line is higher than its content
+        private double _leading;
 
         public bool Add(CGeometry metry)
         {
@@ -1253,10 +1337,18 @@ namespace ColorTextBlock.Avalonia
             return metry.LineBreak;
         }
 
+        /// <summary>
+        /// Makes the line at least as high as specified. The text stays in the middle, higher content like images
+        /// is not cut off.
+        /// </summary>
         public void OverwriteHeight(double height)
         {
+            var natural = Height;
+            if (height <= natural)
+                return;
+
+            _leading = (height - natural) / 2;
             _height = height;
-            _dheightBtm = _dheightTop = 0;
         }
 
         private static void Max(ref double v1, double v2) => v1 = Math.Max(v1, v2);

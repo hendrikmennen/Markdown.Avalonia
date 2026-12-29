@@ -424,7 +424,7 @@ namespace UnitTest.CTxt
 
         [Test]
         [RunOnUI]
-        public void Virtualization_scroll_re_realizes_blocks()
+        public void Virtualization_scroll_realizes_blocks_at_new_position()
         {
             var viewer = new MarkdownScrollViewer
             {
@@ -438,16 +438,19 @@ namespace UnitTest.CTxt
 
             var inner = viewer.GetVisualDescendants().OfType<ScrollViewer>().First();
 
-            string FirstRealizedText() =>
+            CTextBlock? FirstVisibleBlock() =>
                 viewer.GetVisualDescendants().OfType<CTextBlock>()
-                      .Select(t => t.Text).FirstOrDefault(t => t is not null) ?? "";
+                      .Where(t => t.TranslatePoint(new Point(0, t.Bounds.Height), inner) is { Y: > 0 })
+                      .OrderBy(t => t.TranslatePoint(default, inner)!.Value.Y)
+                      .FirstOrDefault();
 
-            var top = FirstRealizedText();
+            var top = FirstVisibleBlock();
             inner.Offset = new Vector(0, 10000);
             RunVirtualizationLayout(win);
-            var scrolled = FirstRealizedText();
+            var scrolled = FirstVisibleBlock();
 
-            Assert.That(scrolled, Is.Not.EqualTo(top), "Scrolling should realize a different set of blocks.");
+            Assert.That(scrolled, Is.Not.Null.And.Not.SameAs(top), "Scrolling should realize the blocks at the new position.");
+            Assert.That(scrolled!.TranslatePoint(default, inner)!.Value.Y, Is.LessThan(20), "The visible area should be filled.");
 
             // Scroll back to the top and ensure previously seen blocks re-realize cleanly.
             Assert.DoesNotThrow(() =>
@@ -474,22 +477,61 @@ namespace UnitTest.CTxt
             RunVirtualizationLayout(win);
 
             var inner = viewer.GetVisualDescendants().OfType<ScrollViewer>().First();
-            var panel = viewer.GetVisualDescendants().OfType<VirtualizingStackPanel>().Single();
+            var document = viewer.GetVisualDescendants().OfType<ItemsControl>().Single();
             inner.Offset = new Vector(0, 10000);
             RunVirtualizationLayout(win);
 
             Assert.Multiple(() =>
             {
-                Assert.That(panel.CacheLength, Is.EqualTo(2));
+                Assert.That(viewer.VirtualizationCacheLength, Is.EqualTo(2));
                 Assert.That(
-                    panel.LastRealizedIndex - panel.FirstRealizedIndex,
-                    Is.GreaterThan(20),
-                    "The realization buffer should provide a representative sample of block heights.");
+                    document.GetRealizedContainers().Count(),
+                    Is.GreaterThan(40),
+                    "The blocks around the visible area should be buffered at both positions.");
                 Assert.That(
                     CountRealizedTextBlocks(viewer),
                     Is.LessThan(200),
                     "Buffering must retain the main benefit of virtualization.");
             });
+
+            win.Close();
+        }
+
+        [Test]
+        [RunOnUI]
+        public void Virtualization_measures_remaining_blocks_while_idle()
+        {
+            var viewer = new MarkdownScrollViewer
+            {
+                EnableVirtualization = true,
+                Markdown = RichMarkdown(40)
+            };
+
+            var win = new Window { Width = 400, Height = 300, Content = viewer };
+            win.Show();
+            RunVirtualizationLayout(win);
+
+            var inner = viewer.GetVisualDescendants().OfType<ScrollViewer>().First();
+            var document = viewer.GetVisualDescendants().OfType<ItemsControl>().Single();
+            for (int i = 0; i < 500 && document.GetRealizedContainers().Count() < document.ItemCount; ++i)
+            {
+                System.Threading.Thread.Sleep(10);
+                RunVirtualizationLayout(win);
+            }
+
+            System.Threading.Thread.Sleep(50);
+            RunVirtualizationLayout(win);
+
+            var height = inner.Extent.Height;
+            Assert.That(document.GetRealizedContainers().Count(), Is.EqualTo(document.ItemCount));
+
+            // The scroll bar keeps its size from now on
+            for (double y = 0; y < height; y += 300)
+            {
+                inner.Offset = new Vector(0, y);
+                RunVirtualizationLayout(win);
+                Assert.That(inner.Extent.Height, Is.EqualTo(height).Within(1));
+            }
 
             win.Close();
         }
@@ -510,21 +552,19 @@ namespace UnitTest.CTxt
             RunVirtualizationLayout(win);
 
             var inner = viewer.GetVisualDescendants().OfType<ScrollViewer>().First();
-            var panel = viewer.GetVisualDescendants().OfType<VirtualizingStackPanel>().Single();
-            var documentControl = panel.Parent;
+            var document = viewer.GetVisualDescendants().OfType<ItemsControl>().Single();
             inner.Offset = new Vector(0, 10000);
             RunVirtualizationLayout(win);
-            var withoutBuffer = panel.LastRealizedIndex - panel.FirstRealizedIndex;
+            var withoutBuffer = document.GetRealizedContainers().Count();
 
             viewer.VirtualizationCacheLength = 2;
             inner.Offset = new Vector(0, 10001);
             RunVirtualizationLayout(win);
-            var withBuffer = panel.LastRealizedIndex - panel.FirstRealizedIndex;
+            var withBuffer = document.GetRealizedContainers().Count();
 
             Assert.Multiple(() =>
             {
-                Assert.That(panel.CacheLength, Is.EqualTo(2));
-                Assert.That(panel.Parent, Is.SameAs(documentControl));
+                Assert.That(viewer.GetVisualDescendants().OfType<ItemsControl>().Single(), Is.SameAs(document));
                 Assert.That(withBuffer, Is.GreaterThan(withoutBuffer));
             });
 

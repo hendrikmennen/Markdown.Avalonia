@@ -24,8 +24,33 @@ namespace ColorDocument.Avalonia.DocumentElements
         {
             _marker = marker;
             _orderedListStart = orderedListStart;
-            _control = new Lazy<Grid>(() => CreateList(_marker));
+            _control = new Lazy<Grid>(() => CreateList(GetMarker()));
             _items = items.ToEnumerable();
+            IncrementDepth(_items);
+        }
+
+        /// <summary>
+        /// Creates a bullet list whose marker depends on the nesting level.
+        /// </summary>
+        public static ListBlockElement CreateBulletList(IEnumerable<ListItemElement> items)
+        {
+            var list = new ListBlockElement(TextMarkerStyle.Disc, items) { _markerByDepth = true };
+            return list;
+        }
+
+        // The number of lists around this one. Lists are created from the inside out, so each list tells the ones in it.
+        private int _depth;
+        private bool _markerByDepth;
+
+        private static void IncrementDepth(IEnumerable<DocumentElement> elements)
+        {
+            foreach (var element in elements)
+            {
+                if (element is ListBlockElement list)
+                    ++list._depth;
+
+                IncrementDepth(element.Children);
+            }
         }
 
         public override void Select(Point from, Point to)
@@ -52,6 +77,38 @@ namespace ColorDocument.Avalonia.DocumentElements
                 c.UnSelect();
         }
 
+        private TextMarkerStyle GetMarker()
+        {
+            if (!_markerByDepth)
+                return _marker;
+
+            return _depth switch
+            {
+                0 => TextMarkerStyle.Disc,
+                1 => TextMarkerStyle.Circle,
+                _ => TextMarkerStyle.Box
+            };
+        }
+
+        private static CTextBlock CreateMarker(ListItemElement item, string text)
+        {
+            if (item.IsChecked is not { } isChecked)
+                return new CTextBlock(text);
+
+            var box = new Border();
+            box.Classes.Add(ClassNames.TaskMarkerClass);
+            if (isChecked)
+            {
+                box.Classes.Add(ClassNames.TaskMarkerCheckedClass);
+                box.Child = new PathIcon { Data = Geometry.Parse("M6.2 11.6 2.6 8l1.1-1.1 2.5 2.5 6.1-6.1 1.1 1.1z") };
+            }
+
+            return new CTextBlock(new CInlineUIContainer(box)
+            {
+                TextVerticalAlignment = TextVerticalAlignment.Center
+            });
+        }
+
         private Grid CreateList(TextMarkerStyle marker)
         {
             var grid = new Grid();
@@ -62,10 +119,19 @@ namespace ColorDocument.Avalonia.DocumentElements
             int index = 0;
             foreach (var item in _items)
             {
-                var markerTxt = new CTextBlock(marker.CreateMakerText(index + _orderedListStart));
+                // the small circle has the size of the disc
+                var markerText = _markerByDepth && marker == TextMarkerStyle.Circle ?
+                    "\u25e6" :
+                    marker.CreateMakerText(index + _orderedListStart);
+                var markerTxt = CreateMarker(item, markerText);
                 var itemCtrl = item.Control;
 
-                item.MarkerText = markerTxt.Text;
+                item.MarkerText = item.IsChecked switch
+                {
+                    true => "[x]",
+                    false => "[ ]",
+                    null => markerText
+                };
 
                 // adjust baseline
                 if (FindFirstFrom(itemCtrl) is { } controlTxt)

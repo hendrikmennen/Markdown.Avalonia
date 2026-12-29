@@ -20,7 +20,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="The engine itself is a single file, for easy inclusion in your own projects" />
       </c:CTextBlock>
@@ -28,7 +28,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Code for the engine is structured in the same manner as the original MarkdownSharp" />
         <c:CLineBreak Text="&#xA;" />
@@ -38,7 +38,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Includes a " />
         <c:CCode>
@@ -64,7 +64,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Links " />
         <c:CHyperlink CommandParameter="https://www.google.com">
@@ -75,7 +75,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Links with title " />
         <c:CHyperlink CommandParameter="https://www.google.com">
@@ -86,7 +86,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Remote images" />
       </c:CTextBlock>
@@ -112,7 +112,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Local images" />
       </c:CTextBlock>
@@ -134,7 +134,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Table" />
       </c:CTextBlock>
@@ -337,7 +337,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Code" />
       </c:CTextBlock>
@@ -369,7 +369,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Separator" />
       </c:CTextBlock>
@@ -387,7 +387,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Blockquote" />
       </c:CTextBlock>
@@ -413,7 +413,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="0">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="The engine itself is a single file, for easy inclusion in your own projects" />
             </c:CTextBlock>
@@ -421,7 +421,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="1">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="Code for the engine is structured in the same manner as the original MarkdownSharp " />
             </c:CTextBlock>
@@ -429,7 +429,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="2">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="Includes a " />
               <c:CCode>

@@ -21,7 +21,7 @@ namespace Markdown.Avalonia.Parsers.Builtin
             out int parseTextBegin, out int parseTextEnd)
         {
             return new DocumentElement[] {
-                ListEvalutor(text, firstMatch, _commonListMaker, engine, out parseTextBegin, out parseTextEnd)
+                ListEvalutor(text, firstMatch, _commonListMaker, true, engine, out parseTextBegin, out parseTextEnd)
             };
         }
     }

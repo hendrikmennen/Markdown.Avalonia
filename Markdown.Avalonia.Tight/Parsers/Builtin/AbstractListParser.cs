@@ -74,6 +74,7 @@ namespace Markdown.Avalonia.Parsers.Builtin
             string text,
             Match match,
             string alllistMarkersPattern,
+            bool bulletsByDepth,
             IMarkdownEngine2 engine,
             out int parseTextBegin, out int parseTextEnd
             )
@@ -134,8 +135,7 @@ namespace Markdown.Avalonia.Parsers.Builtin
                         if (listBuilder.Length > 0)
                         {
                             TrimEnd(listBuilder);
-                            var elements = engine.ParseGamutElement(listBuilder.ToString(), new ParseStatus(false));
-                            listItems.Add(new ListItemElement(elements));
+                            listItems.Add(CreateItem(listBuilder.ToString(), engine));
                             listBuilder.Length = 0;
                         }
 
@@ -182,12 +182,31 @@ namespace Markdown.Avalonia.Parsers.Builtin
             if (listBuilder.Length > 0)
             {
                 TrimEnd(listBuilder);
-                var elements = engine.ParseGamutElement(listBuilder.ToString(), new ParseStatus(false));
-                listItems.Add(new ListItemElement(elements)); ;
+                listItems.Add(CreateItem(listBuilder.ToString(), engine));
             }
 
             parseTextEnd = caret;
-            return new ListBlockElement(textMarker.Change(), listItems);
+
+            if (bulletsByDepth && textMarker != TextMarkerStyle.Decimal)
+                return ListBlockElement.CreateBulletList(listItems);
+
+            // "3." continues an interrupted list
+            var start = 1;
+            if (textMarker == TextMarkerStyle.Decimal &&
+                Int32.TryParse(match.Groups["marker"].Value.TrimEnd('.'), out var number))
+                start = number;
+
+            return new ListBlockElement(textMarker.Change(), listItems, start);
+        }
+
+        private static readonly Regex _task = new(@"\A\[(?<state>[ xX])\][ ]+(?=\S)", RegexOptions.Compiled);
+
+        private static ListItemElement CreateItem(string text, IMarkdownEngine2 engine)
+        {
+            var task = _task.Match(text);
+            var elements = engine.ParseGamutElement(text.Substring(task.Length), new ParseStatus(false));
+
+            return new ListItemElement(elements, task.Success ? task.Groups["state"].Value != " " : null);
         }
 
         private static void TrimEnd(StringBuilder text)

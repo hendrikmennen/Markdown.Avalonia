@@ -10,7 +10,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="0">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="list item1" />
             </c:CTextBlock>
@@ -18,7 +18,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="1">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="list item2" />
             </c:CTextBlock>
@@ -56,7 +56,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="0">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="list item1" />
             </c:CTextBlock>
@@ -64,7 +64,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="1">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="list item2" />
             </c:CTextBlock>
@@ -99,7 +99,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="0">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="list item1" />
             </c:CTextBlock>
@@ -107,7 +107,7 @@
           <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
             <c:CRun Text="•" />
           </c:CTextBlock>
-          <StackPanel Grid.Column="1" Grid.Row="1">
+          <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
             <c:CTextBlock Classes="Paragraph">
               <c:CRun Text="list item2" />
             </c:CTextBlock>

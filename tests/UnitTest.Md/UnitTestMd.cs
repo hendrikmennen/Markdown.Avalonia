@@ -10,7 +10,7 @@ using XamlUtils;
 namespace UnitTest.Md
 {
     [UseReporter(typeof(DiffReporter))]
-    public class UnitTestMd : UnitTestBase
+    public partial class UnitTestMd : UnitTestBase
     {
         [Test]
         [RunOnUI]

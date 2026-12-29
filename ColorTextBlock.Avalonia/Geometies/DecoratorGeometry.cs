@@ -193,7 +193,12 @@ namespace ColorTextBlock.Avalonia.Geometries
             }
 
             foreach (var target in Targets)
+            {
+                if (target is TextGeometry text)
+                    text.IsBackgroundDecorated = ReferenceEquals(text.Owner?.Background, Owner.Background);
+
                 target.Render(ctx);
+            }
         }
 
         public override PhysicalTextPointer CalcuatePointerFrom(double x, double y)

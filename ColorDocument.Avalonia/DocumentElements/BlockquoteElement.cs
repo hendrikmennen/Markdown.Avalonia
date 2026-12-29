@@ -3,7 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using ColorTextBlock.Avalonia;
 
 namespace ColorDocument.Avalonia.DocumentElements
 {
@@ -22,6 +24,33 @@ namespace ColorDocument.Avalonia.DocumentElements
         {
             _wrapped = new BorderedDocumentGroupElement(child);
             Classes.Add(ClassNames.BlockquoteClass);
+        }
+
+        /// <summary>
+        /// Creates an alert like "&gt; [!NOTE]" of GitHub.
+        /// </summary>
+        /// <param name="child">The content without the title.</param>
+        /// <param name="alertType">The type in the notation of the title, e.g. Note.</param>
+        public BlockquoteElement(IEnumerable<DocumentElement> child, string alertType)
+            : this(new[] { CreateTitle(alertType) }.Concat(child))
+        {
+            Classes.Add(ClassNames.AlertClass);
+            Classes.Add(ClassNames.AlertClass + alertType);
+        }
+
+        private static DocumentElement CreateTitle(string alertType)
+        {
+            // The style of the type sets the geometry
+            var icon = new PathIcon();
+            icon.Classes.Add(ClassNames.AlertIconClass);
+
+            return new CTextBlockElement(
+                new CInline[]
+                {
+                    new CInlineUIContainer(icon) { TextVerticalAlignment = TextVerticalAlignment.Center },
+                    new CRun { Text = alertType }
+                },
+                ClassNames.AlertTitleClass);
         }
 
         protected override void OnClassAdded(string className)

@@ -14,6 +14,12 @@ namespace ColorTextBlock.Avalonia.Geometries
             set => _TemporaryForeground = value;
         }
 
+        /// <summary>
+        /// True if the border around the text already draws the background.
+        /// Drawing it again would make a translucent brush look darker behind the text.
+        /// </summary>
+        internal bool IsBackgroundDecorated { get; set; }
+
         private IBrush? _TemporaryBackground;
         public IBrush? TemporaryBackground
         {
@@ -27,7 +33,7 @@ namespace ColorTextBlock.Avalonia.Geometries
         }
         public IBrush? Background
         {
-            get => Owner?.Background;
+            get => IsBackgroundDecorated ? null : Owner?.Background;
         }
         public bool IsUnderline
         {

@@ -7,7 +7,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Alpha" />
       </c:CTextBlock>
@@ -15,7 +15,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Beta" />
       </c:CTextBlock>
@@ -23,7 +23,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Gamma" />
       </c:CTextBlock>
@@ -31,7 +31,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="3">
       <c:CRun Text="4." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="3">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="3">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Delta" />
       </c:CTextBlock>
@@ -54,7 +54,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Han" />
       </c:CTextBlock>
@@ -62,7 +62,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Leia" />
       </c:CTextBlock>
@@ -70,7 +70,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Luke" />
       </c:CTextBlock>
@@ -78,7 +78,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="3">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="3">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="3">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Obiwan" />
       </c:CTextBlock>
@@ -104,7 +104,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="asterisk 1" />
       </c:CTextBlock>
@@ -112,7 +112,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="asterisk 2" />
       </c:CTextBlock>
@@ -120,7 +120,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="asterisk 3" />
       </c:CTextBlock>
@@ -142,7 +142,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="asterisk 1" />
       </c:CTextBlock>
@@ -150,7 +150,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="asterisk 2" />
       </c:CTextBlock>
@@ -158,7 +158,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="asterisk 3" />
       </c:CTextBlock>
@@ -181,7 +181,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Plus 1" />
       </c:CTextBlock>
@@ -189,7 +189,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Plus 2" />
       </c:CTextBlock>
@@ -197,7 +197,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Plus 3" />
       </c:CTextBlock>
@@ -219,7 +219,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Plus 1" />
       </c:CTextBlock>
@@ -227,7 +227,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Plus 2" />
       </c:CTextBlock>
@@ -235,7 +235,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="▪" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Plus 3" />
       </c:CTextBlock>
@@ -258,7 +258,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="○" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Minus 1" />
       </c:CTextBlock>
@@ -266,7 +266,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="○" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Minus 2" />
       </c:CTextBlock>
@@ -274,7 +274,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="○" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Minus 3" />
       </c:CTextBlock>
@@ -296,7 +296,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="○" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Minus 1" />
       </c:CTextBlock>
@@ -304,7 +304,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="○" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Minus 2" />
       </c:CTextBlock>
@@ -312,7 +312,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="○" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Minus 3" />
       </c:CTextBlock>
@@ -337,7 +337,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="First" />
       </c:CTextBlock>
@@ -345,7 +345,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Second" />
       </c:CTextBlock>
@@ -353,7 +353,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Third" />
       </c:CTextBlock>
@@ -375,7 +375,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="One" />
       </c:CTextBlock>
@@ -383,7 +383,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Two" />
       </c:CTextBlock>
@@ -391,7 +391,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Three" />
       </c:CTextBlock>
@@ -413,7 +413,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="First" />
       </c:CTextBlock>
@@ -421,7 +421,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Second" />
       </c:CTextBlock>
@@ -429,7 +429,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Third" />
       </c:CTextBlock>
@@ -451,7 +451,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="One" />
       </c:CTextBlock>
@@ -459,7 +459,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Two" />
       </c:CTextBlock>
@@ -467,7 +467,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Three" />
       </c:CTextBlock>
@@ -489,7 +489,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Item 1, graf one." />
       </c:CTextBlock>
@@ -500,7 +500,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Item 2." />
       </c:CTextBlock>
@@ -508,7 +508,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Item 3." />
       </c:CTextBlock>
@@ -530,7 +530,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Tab" />
       </c:CTextBlock>
@@ -538,7 +538,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="0">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Tab" />
           </c:CTextBlock>
@@ -546,7 +546,7 @@
             <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
               <c:CRun Text="•" />
             </c:CTextBlock>
-            <StackPanel Grid.Column="1" Grid.Row="0">
+            <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
               <c:CTextBlock Classes="Paragraph">
                 <c:CRun Text="Tab" />
               </c:CTextBlock>
@@ -584,7 +584,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="First" />
       </c:CTextBlock>
@@ -592,7 +592,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Second:" />
       </c:CTextBlock>
@@ -600,7 +600,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="0">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Fee" />
           </c:CTextBlock>
@@ -608,7 +608,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="1">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Fie" />
           </c:CTextBlock>
@@ -616,7 +616,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="2">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Foe" />
           </c:CTextBlock>
@@ -635,7 +635,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Third" />
       </c:CTextBlock>
@@ -657,7 +657,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="1." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="First" />
       </c:CTextBlock>
@@ -665,7 +665,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
       <c:CRun Text="2." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="1">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Second:" />
       </c:CTextBlock>
@@ -673,7 +673,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="0">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Fee" />
           </c:CTextBlock>
@@ -681,7 +681,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="1">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="1">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="1">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Fie" />
           </c:CTextBlock>
@@ -689,7 +689,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="2">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="Foe" />
           </c:CTextBlock>
@@ -708,7 +708,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="2">
       <c:CRun Text="3." />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="2">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="2">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="Third" />
       </c:CTextBlock>
@@ -730,7 +730,7 @@
     <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
       <c:CRun Text="•" />
     </c:CTextBlock>
-    <StackPanel Grid.Column="1" Grid.Row="0">
+    <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
       <c:CTextBlock Classes="Paragraph">
         <c:CRun Text="this" />
       </c:CTextBlock>
@@ -738,7 +738,7 @@
         <c:CTextBlock Classes="ListMarker" Grid.Column="0" Grid.Row="0">
           <c:CRun Text="•" />
         </c:CTextBlock>
-        <StackPanel Grid.Column="1" Grid.Row="0">
+        <StackPanel Classes="ListItem" Grid.Column="1" Grid.Row="0">
           <c:CTextBlock Classes="Paragraph">
             <c:CRun Text="sub" />
           </c:CTextBlock>

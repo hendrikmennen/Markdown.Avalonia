@@ -44,6 +44,16 @@ namespace ColorDocument.Avalonia.DocumentElements
         {
         }
 
+        /// <inheritdoc cref="DocumentGroupElement.EstimatedBlockHeight"/>
+        public double? EstimatedBlockHeight
+        {
+            get => _stack.EstimatedBlockHeight;
+            set => _stack.EstimatedBlockHeight = value;
+        }
+
+        /// <inheritdoc cref="DocumentGroupElement.AverageBlockHeight"/>
+        public double? AverageBlockHeight => _stack.AverageBlockHeight;
+
         public DocumentRootElement(IEnumerable<DocumentElement> child, bool virtualize)
         {
             _stack = new DocumentGroupElement(child, virtualize);

@@ -21,7 +21,7 @@ namespace ColorDocument.Avalonia.DocumentElements
         private SelectionList? _prevSelection;
         private bool _virtualize;
         private double _virtualizationCacheLength = 2;
-        private VirtualizingStackPanel? _virtualizingPanel;
+        private ProgressiveStackPanel? _virtualizingPanel;
 
         public override Control Control => _stack.Value;
         public override IEnumerable<DocumentElement> Children => _children;
@@ -63,6 +63,17 @@ namespace ColorDocument.Avalonia.DocumentElements
             }
         }
 
+        /// <summary>
+        /// The height assumed for blocks that were not laid out yet while <see cref="Virtualize"/> is enabled.
+        /// Must be set before <see cref="Control"/> is first accessed.
+        /// </summary>
+        public double? EstimatedBlockHeight { get; set; }
+
+        /// <summary>
+        /// The average height of the blocks that were laid out while <see cref="Virtualize"/> is enabled.
+        /// </summary>
+        public double? AverageBlockHeight => _virtualizingPanel?.AverageBlockHeight;
+
         public DocumentGroupElement(IEnumerable<DocumentElement> children)
             : this(children, false)
         {
@@ -103,16 +114,14 @@ namespace ColorDocument.Avalonia.DocumentElements
             //
             // Each DocumentElement is mapped to its own (stable, lazily-built)
             // Control via the item template. Recycling is disabled so a realized
-            // container is never reused for a different element. Avalonia estimates
-            // the total extent from the average height of realized elements; keeping
-            // a few viewports buffered prevents that estimate from changing sharply
-            // whenever a heading, image, or code block enters the viewport.
+            // container is never reused for a different element.
             var items = new ItemsControl
             {
                 ItemsPanel = new FuncTemplate<Panel?>(() =>
-                    _virtualizingPanel = new VirtualizingStackPanel
+                    _virtualizingPanel = new ProgressiveStackPanel
                     {
                         CacheLength = _virtualizationCacheLength,
+                        EstimatedBlockHeight = EstimatedBlockHeight,
                     }),
                 ItemsSource = _children.ToList(),
                 ItemTemplate = new FuncDataTemplate<DocumentElement>(
