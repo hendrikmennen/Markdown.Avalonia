@@ -7,14 +7,14 @@
     <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
     <PackageId>OneWare.Markdown.Avalonia.Svg</PackageId>
     <Version>$(PackageVersion)</Version>
-    <Authors>grifsun; whistyun</Authors>
+    <Authors>grifsun; whistyun; Hendrik Mennen</Authors>
     <Copyright>Copyright (c) 2023 grifsun, whistyun</Copyright>
-    <PackageProjectUrl>https://github.com/whistyun/Markdown.Avalonia</PackageProjectUrl>
     <PackageReadmeFile>Markdown.Avalonia.Svg.md</PackageReadmeFile>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Company />
     <LangVersion>$(LangVersion)</LangVersion>
     <Nullable>enable</Nullable>
+    <Description>SVG images for OneWare.Markdown.Avalonia.Tight.</Description>
+    <PackageTags>markdown;avalonia;avaloniaui;svg;oneware</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

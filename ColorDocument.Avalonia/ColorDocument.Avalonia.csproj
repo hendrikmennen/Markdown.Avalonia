@@ -5,17 +5,21 @@
   <PropertyGroup>
     <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
     <Version>$(PackageVersion)</Version>
-    <Authors>Bevan Arps(original); whistyun</Authors>
+    <Authors>whistyun; Hendrik Mennen</Authors>
     <PackageId>OneWare.ColorDocument.Avalonia</PackageId>
 
     <Version>$(PackageVersion)</Version>
-    <Authors>whistyun</Authors>
     <Copyright>Copyright (c) 2024 whistyun</Copyright>
-    <PackageProjectUrl>https://github.com/whistyun/Markdown.Avalonia/tree/master/ColorDocument.Avalonia/</PackageProjectUrl>
     <LangVersion>$(LangVersion)</LangVersion>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Nullable>enable</Nullable>
+    <Description>Document elements for Avalonia such as lists, quotes and tables, with text selection across elements. Used by OneWare.Markdown.Avalonia.</Description>
+    <PackageTags>avalonia;avaloniaui;document;rich-text;oneware</PackageTags>
+    <PackageReadmeFile>ColorDocument.Avalonia.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\pack_readme\ColorDocument.Avalonia.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />

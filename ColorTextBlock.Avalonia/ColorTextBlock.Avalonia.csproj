@@ -7,13 +7,18 @@
     <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
     <PackageId>OneWare.ColorTextBlock.Avalonia</PackageId>
     <Version>$(PackageVersion)</Version>
-    <Authors>whistyun</Authors>
+    <Authors>whistyun; Hendrik Mennen</Authors>
     <Copyright>Copyright (c) 2020 whistyun</Copyright>
-    <PackageProjectUrl>https://github.com/whistyun/Markdown.Avalonia/tree/master/ColorTextBlock.Avalonia/</PackageProjectUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <LangVersion>$(LangVersion)</LangVersion>
     <Nullable>enable</Nullable>
+    <Description>Text block for Avalonia with inline formatting, links, images and text selection. Used by OneWare.Markdown.Avalonia.</Description>
+    <PackageTags>avalonia;avaloniaui;textblock;rich-text;oneware</PackageTags>
+    <PackageReadmeFile>ColorTextBlock.Avalonia.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\pack_readme\ColorTextBlock.Avalonia.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />

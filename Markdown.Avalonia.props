@@ -26,6 +26,20 @@
     <PackageVersion>12.1.0.0</PackageVersion>
   </PropertyGroup>
 
+  <!-- Properties shared by all packages -->
+  <PropertyGroup>
+    <PackageIcon>package-icon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/hendrikmennen/Markdown.Avalonia</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReleaseNotes>https://github.com/hendrikmennen/Markdown.Avalonia/commits</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/hendrikmennen/Markdown.Avalonia</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)package-icon.png" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
 </Project>
 
 

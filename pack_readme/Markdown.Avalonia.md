@@ -1,30 +1,27 @@
-Markdown.Avalonia render Markdown with avalonia ui. It transform markdown to controls (ex: Border, Grid, TextBlock). 
+## OneWare.Markdown.Avalonia
 
-This package depends on AvaloniaEdit for syntax highlighting.
-If you don't want it, use [Markdown.Avalonia.Tight](https://www.nuget.org/packages/Markdown.Avalonia.Tight) instead.
+Markdown viewer for [Avalonia](https://avaloniaui.net) with syntax highlighting, SVG images and HTML tags. This is
+the fork of
+[Markdown.Avalonia](https://github.com/whistyun/Markdown.Avalonia) used by [OneWare Studio](https://one-ware.com/studio).
 
-**How to use**  
+It combines these packages. Reference them separately if you don't need everything:
 
-Markdown.Avalonia supports three methods to render markdown.
+- [OneWare.Markdown.Avalonia.Tight](https://www.nuget.org/packages/OneWare.Markdown.Avalonia.Tight): the viewer
+- [OneWare.Markdown.Avalonia.SyntaxHigh](https://www.nuget.org/packages/OneWare.Markdown.Avalonia.SyntaxHigh): syntax highlighting of code blocks
+- [OneWare.Markdown.Avalonia.Svg](https://www.nuget.org/packages/OneWare.Markdown.Avalonia.Svg): SVG images
+- [OneWare.Markdown.Avalonia.Html](https://www.nuget.org/packages/OneWare.Markdown.Avalonia.Html): common HTML tags
 
-1. [Load .md from AvaloniaResource](https://github.com/whistyun/Markdown.Avalonia/wiki/How-to-use#Load-.md-from-AvaloniaResource)
-   ```xml
-   <md:MarkdownScrollViewer
-      Source="avares://YourAssemblyName/Assets/Test.md"/>
-   ```
-2. [Write markdown in xaml](https://github.com/whistyun/Markdown.Avalonia/wiki/How-to-use#Write-markdown-in-xaml)
-   ```xml
-   <md:MarkdownScrollViewer>
-     # Heading1
-     Hello Markdown.Avalonia!
-   </md:MarkdownScrollViewer>
-   ```
-3. [With binding](https://github.com/whistyun/Markdown.Avalonia/wiki/How-to-use#With-binding)
-   ```xml
-   <md:MarkdownScrollViewer
-      Markdown="{Binding MdText}"/>
-   ```
+### Usage
 
-**Preview**  
-![sc1](https://raw.githubusercontent.com/whistyun/Markdown.Avalonia/master/docs/img.demo/scrn1.png)  
-![sc2](https://raw.githubusercontent.com/whistyun/Markdown.Avalonia/master/docs/img.demo/scrn2.png)  
+```xml
+<md:MarkdownScrollViewer xmlns:md="https://github.com/whistyun/Markdown.Avalonia"
+                         Markdown="{Binding MarkdownText}" />
+```
+
+Documents can also be loaded from a resource with `Source="avares://YourAssembly/Assets/Test.md"` or written directly
+between the tags. See the [documentation of the original](https://github.com/whistyun/Markdown.Avalonia/wiki/How-to-use).
+
+Only the package id differs from the original. Assembly names and namespaces are the same, so use it **instead of**
+the original package, not together with it.
+
+Report problems of this fork in [its repository](https://github.com/hendrikmennen/Markdown.Avalonia). License: MIT.

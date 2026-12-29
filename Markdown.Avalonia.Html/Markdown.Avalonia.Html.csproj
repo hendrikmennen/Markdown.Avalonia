@@ -7,15 +7,14 @@
     <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
     <PackageId>OneWare.Markdown.Avalonia.Html</PackageId>
     <Version>$(PackageVersion)</Version>
-    <Authors>whistyun</Authors>
-    <Description>html tag processor for Markdown.Avalonia</Description>     
+    <Authors>whistyun; Hendrik Mennen</Authors>
+    <Description>Support for common HTML tags in Markdown for OneWare.Markdown.Avalonia.Tight.</Description>
     <Copyright>© Simon Baynes 2013; whistyun 2023</Copyright>        
-    <PackageProjectUrl>https://github.com/HendrikMennen/Markdown.Avalonia</PackageProjectUrl>
     <PackageReadmeFile>Markdown.Avalonia.Html.md</PackageReadmeFile>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Company />
     <LangVersion>$(LangVersion)</LangVersion>
     <Nullable>enable</Nullable>
+    <PackageTags>markdown;avalonia;avaloniaui;html;oneware</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Core\Parsers\TypicalBlockParser.tsv" />

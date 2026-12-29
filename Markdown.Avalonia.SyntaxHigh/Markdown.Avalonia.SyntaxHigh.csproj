@@ -7,14 +7,14 @@
     <TargetFrameworks>$(PackageTargetFrameworks)</TargetFrameworks>
     <PackageId>OneWare.Markdown.Avalonia.SyntaxHigh</PackageId>
     <Version>$(PackageVersion)</Version>
-    <Authors>whistyun</Authors>
+    <Authors>whistyun; Hendrik Mennen</Authors>
     <Copyright>Copyright (c) 2021 whistyun</Copyright>
-    <PackageProjectUrl>https://github.com/HendrikMennen/Markdown.Avalonia</PackageProjectUrl>
     <PackageReadmeFile>Markdown.Avalonia.SyntaxHigh.md</PackageReadmeFile>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Company />
     <LangVersion>$(LangVersion)</LangVersion>
     <Nullable>enable</Nullable>
+    <Description>Syntax highlighting of code blocks for OneWare.Markdown.Avalonia.Tight, based on AvaloniaEdit and TextMate.</Description>
+    <PackageTags>markdown;avalonia;avaloniaui;syntax-highlighting;textmate;oneware</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

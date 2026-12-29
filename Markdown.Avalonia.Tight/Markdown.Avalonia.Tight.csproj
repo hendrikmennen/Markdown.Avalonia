@@ -9,14 +9,12 @@
     <AssemblyName>Markdown.Avalonia</AssemblyName>
     <RootNamespace>Markdown.Avalonia</RootNamespace>
     <Version>$(PackageVersion)</Version>
-    <Authors>Bevan Arps(original); whistyun; HendrikMennen</Authors>
+    <Authors>Bevan Arps(original); whistyun; Hendrik Mennen</Authors>
     <Company />
-    <Description>Markdown Controls for Avalonia</Description>
+    <Description>Markdown viewer for Avalonia with GitHub style task lists and alerts, text selection and fast display of long documents. OneWare fork of Markdown.Avalonia.Tight, without syntax highlighting.</Description>
     <Copyright>Copyright (c) 2010 Bevan Arps, 2020 whistyun</Copyright>
-    <PackageProjectUrl>https://github.com/HendrikMennen/Markdown.Avalonia</PackageProjectUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>Markdown.Avalonia.Tight.md</PackageReadmeFile>
-    <PackageTags>Markdown Avalonia Avaloniaui</PackageTags>
+    <PackageTags>markdown;avalonia;avaloniaui;markdown-viewer;oneware</PackageTags>
     <Configurations>Debug;Release</Configurations>
     <LangVersion>$(LangVersion)</LangVersion>
     <Nullable>enable</Nullable>
