@@ -17,7 +17,8 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(TestAvaloniaVersion)" />
-    <PackageReference Include="Avalonia.Desktop" Version="$(TestAvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Headless" Version="$(TestAvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Skia" Version="$(TestAvaloniaVersion)" />
     <PackageReference Include="Avalonia.Themes.Simple" Version="$(TestAvaloniaVersion)" />
   </ItemGroup>
 </Project>

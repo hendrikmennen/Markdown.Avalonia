@@ -16,7 +16,8 @@ namespace UnitTest.Base
     {
         static UnitTestBase()
         {
-            var fwNm = Util.GetRuntimeName();
+            // Report a mismatch as a failed test only, without starting a diff tool
+            DiffEngine.DiffRunner.Disabled = true;
             Approvals.RegisterDefaultNamerCreation(() => new ChangeOutputPathNamer("Out"));
 
         }

@@ -1,4 +1,5 @@
 ﻿using Avalonia;
+using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Platform;
@@ -67,7 +68,9 @@ namespace UnitTest.Base.Apps
         public void Start()
         {
             var builder = AppBuilder.Configure<App>();
-            builder.UsePlatformDetect();
+            // Headless, so that the tests don't open windows on the desktop
+            builder.UseSkia();
+            builder.UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
             var ags = new string[0];
 
